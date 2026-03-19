@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Crossy Road</title>
+  <meta name="description" content="A fun Crossy Road-style browser game. Hop your frog across roads and rivers!" />
+  <meta name="theme-color" content="#1a6b4e" />
+
+  <!-- Favicon via data URI (simple frog emoji SVG fallback) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>" />
+
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="game-container">
+    <!-- Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" style="visibility:hidden;">
+      <div id="score-display">0</div>
+      <div id="best-display">BEST: 0</div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+      <div class="frog-preview">🐸</div>
+      <h1 class="game-title">CROSSY ROAD</h1>
+      <p class="game-subtitle">Browser Edition</p>
+      <button id="btn-start" class="btn btn-primary">Play Now</button>
+      <p class="controls-hint">
+        <strong>Arrow Keys</strong> or <strong>WASD</strong> to hop<br />
+        Cross roads &amp; rivers to score points<br />
+        <em>Don't get hit — or wet!</em>
+      </p>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+      <div style="position:relative; text-align:center;">
+        <div id="new-best-banner" style="display:none;">NEW BEST!</div>
+        <h2 class="gameover-title">GAME OVER</h2>
+      </div>
+      <p id="death-reason" class="death-reason">Hit by a car!</p>
+      <div class="score-result">
+        <div class="score-card">
+          <div class="score-card-label">Score</div>
+          <div id="go-score" class="score-card-value">0</div>
+        </div>
+        <div class="score-card">
+          <div class="score-card-label">Best</div>
+          <div id="go-best" class="score-card-value gold">0</div>
+        </div>
+      </div>
+      <button id="btn-restart" class="btn btn-secondary">Play Again</button>
+    </div>
+
+    <!-- Touch Controls (shown on mobile) -->
+    <div id="touch-controls">
+      <div class="touch-row">
+        <button class="touch-btn" data-dir="up"    aria-label="Up">▲</button>
+      </div>
+      <div class="touch-row">
+        <button class="touch-btn" data-dir="left"  aria-label="Left">◀</button>
+        <button class="touch-btn" data-dir="down"  aria-label="Down">▼</button>
+        <button class="touch-btn" data-dir="right" aria-label="Right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game entry point (ES module) -->
+  <script type="module">
+    // Polyfill CanvasRenderingContext2D.roundRect for older browsers
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        if (w < 2 * r) r = w / 2;
+        if (h < 2 * r) r = h / 2;
+        this.beginPath();
+        this.moveTo(x + r, y);
+        this.arcTo(x + w, y,     x + w, y + h, r);
+        this.arcTo(x + w, y + h, x,     y + h, r);
+        this.arcTo(x,     y + h, x,     y,     r);
+        this.arcTo(x,     y,     x + w, y,     r);
+        this.closePath();
+        return this;
+      };
+    }
+
+    import { Game } from './src/game.js';
+    window.__game = new Game();
+  </script>
+</body>
+</html>

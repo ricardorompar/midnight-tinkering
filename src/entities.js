@@ -119,10 +119,10 @@ export class Player {
         this.isHopping   = false;
         this._squash     = 0.72; // more pronounced landing squash
         this._stretch    = 1.35;
-        // Grant grace frames when landing — collision check runs before this
-        // can detect the log, so give a 2-frame window to register the log ride
+        // Grant a time-based grace window when landing — collision check runs
+        // before this frame can detect the log, so allow 80 ms to register ride
         if (wasHopping) {
-          this._waterGrace = 2;
+          this._waterGrace = 0.08;
         }
       }
 
@@ -136,9 +136,9 @@ export class Player {
     this._squash  = lerp(this._squash,  1, dt * 12);
     this._stretch = lerp(this._stretch, 1, dt * 12);
 
-    // Decrement water grace counter
+    // Decrement water grace timer (time-based, not frame-based)
     if (this._waterGrace > 0) {
-      this._waterGrace -= 1;
+      this._waterGrace -= dt;
     }
 
     // Ride log drift

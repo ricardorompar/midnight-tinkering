@@ -66,7 +66,9 @@ export class Renderer {
         decay: 1.5 + Math.random(),
         color: type === 'car'
           ? `hsl(${Math.random() * 30 + 10}, 90%, 55%)`
-          : `hsl(${Math.random() * 40 + 180}, 70%, 65%)`,
+          : type === 'scroll'
+            ? `hsl(0, 0%, ${50 + Math.random() * 30}%)`
+            : `hsl(${Math.random() * 40 + 180}, 70%, 65%)`,
       });
     }
   }
@@ -128,7 +130,7 @@ export class Renderer {
 
   _genClouds(n) {
     return Array.from({ length: n }, () => ({
-      x:     Math.random() * 2000,
+      x:     Math.random() * (this.canvas.width || 704),
       y:     Math.random() * 0.35,
       scale: 0.5 + Math.random() * 1.2,
       alpha: 0.4 + Math.random() * 0.4,

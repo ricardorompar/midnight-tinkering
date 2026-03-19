@@ -364,7 +364,8 @@ export class Lane {
     ctx.beginPath();
     ctx.arc(rearX, lightY + 5, 3, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowBlur = 0;
+    ctx.shadowBlur  = 0;
+    ctx.shadowColor = 'transparent';
   }
 
   _drawLogs(ctx, cameraY, canvasH, canvasW) {

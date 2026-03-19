@@ -160,7 +160,7 @@ export class Game {
 
     // Forward camera pressure — player scrolled off the bottom = die
     if (p.worldY > this.renderer.cameraY + this.canvas.height + TILE) {
-      this._killPlayer('car');
+      this._killPlayer('scroll');
     }
 
     // Collision detection (only while playing)
@@ -253,8 +253,13 @@ export class Game {
 
     this._goScoreEl.textContent = this.score;
     this._goBestEl.textContent  = this.bestScore;
+    const deathMessages = {
+      car:    'Hit by a car!',
+      water:  'Fell in the water!',
+      scroll: 'Left behind!',
+    };
     this._goReasonEl.textContent =
-      this.deathReason === 'car' ? 'Hit by a car!' : 'Fell in the water!';
+      deathMessages[this.deathReason] ?? 'Game over!';
 
     this._newBestBanner.style.display = isNewBest ? 'block' : 'none';
 
@@ -306,9 +311,8 @@ export class Game {
     const displayW = Math.round(logicalW * scale);
     const displayH = Math.round(ch);
 
-    // Canvas is always logicalW wide, but we fit it in the container via CSS
-    this.canvas.width  = logicalW;
-    this.canvas.height = Math.round(ch / scale);
+    // Canvas sizing is delegated entirely to renderer.resize(); only CSS display
+    // dimensions are set here to avoid writing canvas.width/height twice.
     this.canvas.style.width  = `${displayW}px`;
     this.canvas.style.height = `${displayH}px`;
 
